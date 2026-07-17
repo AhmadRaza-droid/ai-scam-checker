@@ -1,0 +1,22 @@
+services:
+  # Backend Service (FastAPI)
+  - type: web
+    name: ai-scam-checker-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+
+  # Frontend Service (Streamlit)
+  - type: web
+    name: ai-scam-checker-frontend
+    runtime: python
+    rootDir: frontend
+    buildCommand: pip install streamlit requests pillow pytesseract
+    startCommand: streamlit run app.py --server.port 10000 --server.address 0.0.0.0
+    envVars:
+      - key: API_URL
+        value: https://ai-scam-checker-backend.onrender.com

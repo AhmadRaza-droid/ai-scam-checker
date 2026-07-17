@@ -1,0 +1,4 @@
+{
+    "high_risk": ["prize", "winner", "congratulations", "lottery", "bank details", "cnic", "pin", "password", "click here", "urgent", "account blocked"],
+    "medium_risk": ["offer", "discount", "free", "limited time", "exclusive", "verify", "update", "confirm"]
+}
